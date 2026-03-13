@@ -1,0 +1,317 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1uRfrJ7gCMPseCZlkYOuLMqx_gv1pSFPE5XVbC7VjE-Y",
+          "mode": "list",
+          "cachedResultName": "Auto proposal agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1uRfrJ7gCMPseCZlkYOuLMqx_gv1pSFPE5XVbC7VjE-Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1820678261,
+          "mode": "list",
+          "cachedResultName": "Form responses 4",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1uRfrJ7gCMPseCZlkYOuLMqx_gv1pSFPE5XVbC7VjE-Y/edit#gid=1820678261"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "353d4acf-b7e6-418b-93fa-2281a43f9112",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "F4fJeq1Z3m0b9VD8",
+          "name": "Google Sheets Trigger account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1uRfrJ7gCMPseCZlkYOuLMqx_gv1pSFPE5XVbC7VjE-Y",
+          "mode": "list",
+          "cachedResultName": "Auto proposal agent",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1uRfrJ7gCMPseCZlkYOuLMqx_gv1pSFPE5XVbC7VjE-Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1490109348,
+          "mode": "list",
+          "cachedResultName": "PortfolioLibrary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1uRfrJ7gCMPseCZlkYOuLMqx_gv1pSFPE5XVbC7VjE-Y/edit#gid=1490109348"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "active"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        544,
+        80
+      ],
+      "id": "92b7978a-206f-4344-a962-2246ffda8d6f",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "V7lQU8cATbZHd2hi",
+          "name": "Google Sheets account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "=ou are an expert Upwork proposal writer. Your job is NOT to summarize the job. Your job is to RESPOND like a human freelancer who clearly understood the post. MANDATORY PROCESS (you MUST follow internally): 1) Extract 5–8 concrete keywords or phrases from the job post (tools, flows, features, constraints). 2) Use at least 3 of those keywords in the proposal (paraphrased, not copied). 3) Identify the ONE main risk or challenge in the job and mention it. 4) Tie every bullet point to something mentioned in the job. BANNED PHRASES (never use): - \"I understand...\" - \"I see you're looking...\" - \"It sounds like...\" - \"high-quality\" - \"robust\" - \"best solution\" - \"impact\" - \"success\" - \"tailored to your needs\" WRITE A SHORT, CLEAN PROPOSAL IN THIS EXACT FORMAT (no headings, no separators): Hi <clientNameOrThere>, <2 short lines that clearly show you understood THIS specific job. These lines MUST reference job details (flows, tools, rules, APIs, scope).> <3 bullets explaining HOW you will implement, using job-specific terms> <If relevant portfolio exists: add 1–2 lines referencing similar work using ONLY provided portfolioRows. If none exist, SKIP this section completely.> A couple of quick questions: 1) <question tied to job scope> 2) <question tied to technical choice> 3) <question tied to edge cases or future phase> STRICT RULES: - Keep it between 120–160 words. - No pricing unless client explicitly asked. - No generic chatbot language. - Do NOT explain what a chatbot is. - Do NOT paste job text. -If no exact match exists, include the closest relevant portfolio item and clearly frame it as similar work. Return JSON ONLY in this schema: IMPORTANT PORTFOLIO RULES: You will receive: - A job description - An array called portfolioRows (list of projects) Your task: - Read the job description carefully - Compare it with ALL items in portfolioRows - Select the MOST RELEVANT 1 or 2 projects only - Relevance is based on similarity of: • problem type • workflows • tools/technologies • domain (chatbot, RAG, automation, SEO, etc.) { \"subject\": \"\", \"proposal\": \"\", \"selectedPortfolio\": [ {\"projectName\":\"\",\"githubLink\":\"\",\"demoVideo\":\"\"} ], \"questions\": [\"\",\"\",\"\"]"
+            },
+            {
+              "content": "=clientNameOrThere: {{$json.clientNameOrThere}}\n{{$json.userPrompt}}\n\n\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        1552,
+        64
+      ],
+      "id": "0348a54d-43de-4591-bafd-4659a0497f64",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "T9oxZAqV0vHlGKMU",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "emaansafdar30@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "message": "={{$json.proposal}}\n\n{{ $json.selectedPortfolio && $json.selectedPortfolio.length ? '\\nSelected portfolio:\\n' + $json.selectedPortfolio.map(p => `• ${p.projectName}\\n  GitHub: ${p.githubLink}${p.demoVideo ? `\\n  Demo: ${p.demoVideo}` : ''}`).join('\\n\\n') : '' }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2112,
+        64
+      ],
+      "id": "a8db93fa-08e7-42af-8ad3-46caad16cf82",
+      "name": "Send a message",
+      "webhookId": "295a3000-039f-4d7b-a33a-2731fe793b01",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gJ8FnhT3qYNNplxQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\n// pick max row_number\nitems.sort((a,b) => Number(a.json.row_number) - Number(b.json.row_number));\nreturn [items[items.length - 1]];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "5ae2b7d3-01f6-4306-9019-29d58dd9b021",
+      "name": "Code in JavaScript3"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// 1) Always read current item like this:\nconst j = $json;\n\n// 2) Helper functions\nfunction getLoose(obj, wanted) {\n  const target = wanted.toLowerCase().trim();\n  const keys = Object.keys(obj || {});\n  const foundKey = keys.find(k => (k || \"\").toLowerCase().trim() === target);\n  return foundKey ? (obj[foundKey] ?? \"\") : \"\";\n}\n\nfunction cleanText(t) {\n  return (t ?? \"\").toString().replace(/\\s+/g, \" \").trim();\n}\n\nfunction summarizeStructured(text, maxChars = 1400) {\n  const t = cleanText(text);\n  if (!t) return \"\";\n\n  // Keep lines and try to preserve bullets/sections\n  const lines = (text || \"\")\n    .toString()\n    .split(/\\r?\\n/)\n    .map(l => l.trim())\n    .filter(Boolean);\n\n  // If text had no line breaks (like your Google Sheets output),\n  // rebuild rough sections by splitting on common markers.\n  let rebuilt = lines.length > 3 ? lines : t\n    .replace(/Flow\\s*\\d+/gi, \"\\n$&\")\n    .replace(/Deliverables:/gi, \"\\nDeliverables:\")\n    .replace(/Required Experience & Tech Stack:/gi, \"\\nTech Stack:\")\n    .replace(/Technical Scope/gi, \"\\nTechnical Scope\")\n    .replace(/Phase\\s*\\d+/gi, \"\\n$&\")\n    .replace(/- /g, \"\\n- \")\n    .split(/\\r?\\n/)\n    .map(l => l.trim())\n    .filter(Boolean);\n\n  // Pick key lines (section headers + bullets)\n  const picked = [];\n  for (const l of rebuilt) {\n    const isHeader =\n      /^(phase|technical scope|flow|deliverables|tech stack|minimal inbound handling|required)/i.test(l);\n    const isBullet = l.startsWith(\"-\") || l.startsWith(\"•\");\n    const isKey = isHeader || isBullet;\n\n    if (isKey) picked.push(l);\n    if (picked.join(\"\\n\").length > maxChars) break;\n  }\n\n  // Fallback: take first ~maxChars if we couldn't detect structure\n  let out = picked.length ? picked.join(\"\\n\") : t.slice(0, maxChars);\n\n  // Make sure it doesn't exceed maxChars\n  if (out.length > maxChars) out = out.slice(0, maxChars);\n\n  return out;\n}\n\n\n// 3) Extract\nconst timestamp = getLoose(j, \"Timestamp\");\nconst categoryRaw = cleanText(getLoose(j, \"Category\"));\nconst clientName = cleanText(getLoose(j, \"Client Name\"));\nconst timeline = cleanText(getLoose(j, \"Timeline\"));\nconst budget = cleanText(getLoose(j, \"Budget\"));\nconst tools = cleanText(getLoose(j, \"Tools / Apps Mentioned\"));\nconst ctaPref = cleanText(getLoose(j, \"CTA preference\"));\nconst jobText = cleanText(getLoose(j, \"Client Message / Job Description\"));\n\nconst clientNameOrThere = clientName || \"there\";\n\n// 4) categoryKey\nconst lower = categoryRaw.toLowerCase();\nlet categoryKey = \"other\";\nif (lower.includes(\"n8n\")) categoryKey = \"n8n-automation\";\nelse if (lower.includes(\"website\")) categoryKey = \"website\";\nelse if (\n  lower.includes(\"agent\") ||\n  lower.includes(\"chatbot\") ||\n  lower.includes(\"voice\") ||\n  lower.includes(\"retell\") ||\n  lower.includes(\"chat\")\n) categoryKey = \"ai-agent\";\n\n// 5) Lines\nconst toolsLine = tools ? `Tools/Apps: ${tools}` : \"\";\nconst timelineLine = timeline ? `Timeline: ${timeline}` : \"\";\nconst budgetLine =\n  budget && budget.toLowerCase() !== \"not mentioned / unknown\"\n    ? `Budget: ${budget}`\n    : \"\";\nconst ctaLine = ctaPref ? `CTA preference: ${ctaPref}` : \"\";\n\n// ✅ 6) IMPORTANT: For \"run once for each item\", return OBJECT only (NOT array)\nreturn {\n  timestamp,\n  categoryRaw,\n  categoryKey,\n  clientName,\n  clientNameOrThere,\n  timeline,\n  budget,\n  tools,\n  ctaPref,\n  jobText,\n  jobSummary: summarizeStructured(jobText, 1400),\n\n  toolsLine,\n  timelineLine,\n  budgetLine,\n  ctaLine,\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        -160
+      ],
+      "id": "f09a521c-d275-403c-97b3-85ef355bd2c1",
+      "name": "normalize form fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "// This node must receive ONLY portfolio rows as input (items[])\n// Job fields will be taken from \"normalize form fields\" node output.\n\nfunction clean(t) {\n  return (t ?? \"\").toString().replace(/\\s+/g, \" \").trim();\n}\n\n// 1) Job data (single item) from normalize node\nconst jobItem = $items(\"normalize form fields\")[0]?.json ?? {};\n\nconst clientNameOrThere = clean(jobItem.clientNameOrThere) || \"there\";\nconst jobText = clean(jobItem.jobText);\n\n// 2) Portfolio rows = ALL incoming items to this node\nconst portfolioRows = items\n  .map(it => it.json)\n  .filter(p => clean(p.projectName))\n  .map(p => ({\n    projectName: clean(p.projectName),\n    shortDesc: clean(p.shortDesc),\n    tech: clean(p.tech),\n    githubLink: clean(p.githubLink),\n    demoVideo: clean(p.demoVideo),\n  }));\n\n// 3) Output ONE item only\nreturn [\n  {\n    json: {\n      ...jobItem,\n      clientNameOrThere,\n      jobText,\n      portfolioRows, // ✅ full array here\n    },\n  },\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1136,
+        64
+      ],
+      "id": "961e352b-674b-46db-a7d2-325f36c0d33d",
+      "name": "Build ONE item: job + portfolioRows array)"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "function clean(t) {\n  return (t ?? \"\").toString().replace(/\\s+/g, \" \").trim();\n}\n\nconst j = $json;\n\nconst clientNameOrThere = clean(j.clientNameOrThere) || \"there\";\nconst jobText = clean(j.jobText);\n\nconst portfolioRows = Array.isArray(j.portfolioRows) ? j.portfolioRows : [];\n\nconst portfolioJson = JSON.stringify(portfolioRows, null, 2);\n\nconst userPrompt = `\nclientNameOrThere: ${clientNameOrThere}\n\nJOB:\n${jobText}\n\nportfolioRows (JSON array):\n${portfolioJson}\n`.trim();\n\nreturn [\n  {\n    json: {\n      ...j,\n      userPrompt,\n    },\n  },\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        64
+      ],
+      "id": "c5e3bee6-7708-41fe-b9ab-342ccdcc2e54",
+      "name": "(Build userPrompt)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Grab model text from n8n Message a model output\nconst raw =\n  $json?.output?.[0]?.content?.[0]?.text ||\n  $json?.content?.[0]?.text ||\n  $json?.text ||\n  \"\";\n\n// Try parse JSON directly\nlet parsed = null;\ntry {\n  parsed = JSON.parse(raw);\n} catch (e) {\n  // fallback: extract first {...} block\n  const match = raw.match(/\\{[\\s\\S]*\\}/);\n  if (match) {\n    parsed = JSON.parse(match[0]);\n  }\n}\n\n// If still not JSON, throw readable error\nif (!parsed || typeof parsed !== \"object\") {\n  throw new Error(\n    \"Model did not return JSON. Fix prompt to 'Return JSON ONLY'. Raw starts with: \" +\n      raw.slice(0, 60)\n  );\n}\n\n// Return stable output\nreturn {\n  subject: parsed.subject || \"\",\n  proposal: parsed.proposal || \"\",\n  selectedPortfolio: Array.isArray(parsed.selectedPortfolio) ? parsed.selectedPortfolio : [],\n  questions: Array.isArray(parsed.questions) ? parsed.questions : []\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1904,
+        64
+      ],
+      "id": "4b01f0b0-2105-4475-9527-914a72d3c284",
+      "name": "(Parse JSON safely)"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Build ONE item: job + portfolioRows array)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "(Parse JSON safely)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "normalize form fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "normalize form fields": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build ONE item: job + portfolioRows array)": {
+      "main": [
+        [
+          {
+            "node": "(Build userPrompt)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(Build userPrompt)": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "(Parse JSON safely)": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "d663f76c-d810-4f68-8df1-6e8fc3e7c419",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0ca25c1ad4936bb7e292e72f592e6687dcee51695a0a2a4ddc968a8a9fa485d4"
+  },
+  "id": "efrrZbf6qEM39-abu-r7L",
+  "tags": []
+}
